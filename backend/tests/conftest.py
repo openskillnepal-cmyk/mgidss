@@ -55,7 +55,7 @@ def client(db_session: Session) -> Generator[TestClient, None, None]:
 @pytest.fixture()
 def admin_user(db_session: Session) -> User:
     user = User(
-        email="admin@mgidss.local",
+        email="admin@mgidss.org",
         full_name="Test Administrator",
         password_hash=hash_password("StrongPass123!"),
         role="admin",

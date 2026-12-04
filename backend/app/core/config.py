@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     SECRET_KEY: str = "dev-insecure-secret-change-in-production"
     ALLOWED_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
 
-    ADMIN_EMAIL: str = "admin@mgidss.local"
+    ADMIN_EMAIL: str = "admin@mgidss.org"
     ADMIN_FULL_NAME: str = "MGIDSS Administrator"
     ADMIN_PASSWORD: str = ""
 
