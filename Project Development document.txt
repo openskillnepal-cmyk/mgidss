@@ -1,0 +1,1948 @@
+# MGIDSS
+## Municipal Governance Intelligence and Decision Support System
+### Complete MVP Developer Specification
+**Document Version:** 1.0  
+**Status:** Approved MVP Development Baseline  
+**Product Type:** AI-Assisted Governance Research and Publication Platform  
+**Initial Operating Model:** Private, Single-Administrator Research Workspace  
+**Development Environment:** Google Antigravity  
+**Primary Objective:** Build a commercially usable research, intelligence, publication and publication-sales platform.
+
+---
+
+# 1. PROJECT OVERVIEW
+
+## 1.1 Product Definition
+
+MGIDSS (Municipal Governance Intelligence and Decision Support System) is an AI-assisted governance research and publication platform designed to collect, organize, analyze and transform real-world information into professional research outputs.
+
+The platform will allow an administrator to research any supported geographical area, including:
+
+- Countries
+- Provinces and states
+- Districts
+- Municipalities and cities
+- Wards
+- Neighborhoods
+- Custom geographical areas
+
+The platform will combine current web research, government information, public datasets, institutional reports, authorized public consultation information, uploaded documents and structured datasets.
+
+Its AI research agent will analyze the collected evidence and assist with identifying governance issues, public concerns, development challenges, geographical patterns, possible root causes, SWOT factors, TOWS strategies and policy recommendations.
+
+The system will transform approved research into professionally formatted publications that can be sold digitally or as printed publications.
+
+## 1.2 Primary Commercial Objective
+
+The initial commercial objective is to build a reliable research and publication product that can support a Mayor or other institutional client.
+
+The administrator will:
+
+1. Create a research project.
+2. Select a geographical area.
+3. Define research objectives and questions.
+4. Start current-data research.
+5. Import additional documents and datasets.
+6. Review collected evidence.
+7. Generate AI-assisted analysis.
+8. Approve research findings.
+9. Produce professional publications.
+10. Sell digital and printed publications.
+11. Manage customers, orders and fulfilment.
+
+## 1.3 Long-Term Vision
+
+The architecture must allow future development into a global Geographic Governance Intelligence and Decision Support Platform.
+
+Potential future users:
+
+- Individuals and public subscribers
+- Journalists and independent researchers
+- Universities and research institutions
+- NGOs and development organizations
+- Consultants
+- Municipalities and governments
+- Institutional and government teams
+
+Future capabilities may include subscriptions, multiple users, private institutional workspaces, municipal dashboards, departmental management, development-plan monitoring, collaborative research and comparative geographic intelligence.
+
+These capabilities are NOT part of the initial MVP unless specifically required for a core MVP function.
+
+---
+
+# 2. MVP SCOPE
+
+## 2.1 Included in MVP
+
+The MVP must implement the following six modules.
+
+1. Research Dashboard
+2. Research Project Management
+3. Data Management and AI Research
+4. Research Intelligence
+5. Publication Studio
+6. Publication Sales and Orders
+
+Supporting infrastructure includes authentication, source management, geographic management, audit logs, AI execution tracking, settings and backups.
+
+## 2.2 Explicitly Deferred
+
+Do not spend MVP development time building:
+
+- Public subscription registration and billing.
+- Multi-tenant municipal workspaces.
+- Large-scale public self-service accounts.
+- Department and employee management.
+- Full municipal administration workflows.
+- Automated government payment integrations.
+- Complex enterprise permission hierarchies.
+- Mobile applications.
+- Microservice infrastructure.
+- Mandatory paid AI APIs.
+- Unauthorized social-media scraping.
+
+Keep the architecture extensible for these future capabilities.
+
+---
+
+# 3. USER ROLES AND ACCESS
+
+## 3.1 MVP Roles
+
+The MVP has one primary role:
+
+**Administrator / Research Operator**
+
+Permissions:
+
+- Access the private platform.
+- Create and manage research projects.
+- Define geographic research scope.
+- Manage data sources.
+- Import and validate research materials.
+- Run AI research tasks.
+- Review and approve evidence.
+- Generate research analyses.
+- Create and edit publications.
+- Export publication PDFs.
+- Manage publication listings.
+- Manage customers and orders.
+- Record payments and fulfilment.
+- Configure system settings.
+
+The internal data model should support future users and role-based access without requiring a complete redesign.
+
+## 3.2 Authentication
+
+Implement:
+
+- Secure administrator login.
+- Password hashing using a modern password-hashing algorithm.
+- Secure session management.
+- Session expiry.
+- Login rate limiting.
+- CSRF protection where applicable.
+- Secure password reset strategy.
+- Audit logs for important actions.
+
+Do not create public registration in the MVP.
+
+---
+
+# 4. FUNCTIONAL MODULE SPECIFICATIONS
+
+# MODULE 1: RESEARCH DASHBOARD
+
+## 4.1 Purpose
+
+Provide an overview of ongoing research activities, publications and commercial performance.
+
+## 4.2 Dashboard Components
+
+Display:
+
+- Total research projects.
+- Active research projects.
+- Completed research projects.
+- Projects awaiting review.
+- Total imported documents.
+- Total evidence records.
+- Research tasks in progress.
+- Completed research reports.
+- Published publications.
+- Draft publications.
+- Total orders.
+- Pending orders.
+- Recorded sales.
+- Recent activities.
+
+## 4.3 Dashboard Actions
+
+The administrator must be able to:
+
+- Create a new research project.
+- Continue an existing project.
+- Open recent research.
+- Review pending evidence.
+- Open publication drafts.
+- View sales and order records.
+
+Dashboard statistics must come from actual database records, not hardcoded demo numbers.
+
+Use clearly labelled synthetic demo data only when demonstrating an empty installation.
+
+---
+
+# MODULE 2: RESEARCH PROJECT MANAGEMENT
+
+## 5.1 Project Creation
+
+Provide a research project creation workflow.
+
+Fields:
+
+- Project title.
+- Project description.
+- Research geography.
+- Geography type.
+- Research objectives.
+- Research questions.
+- Research topics.
+- Research period.
+- Preferred evidence period.
+- Research methodology.
+- Target audience.
+- Intended publication type.
+- Research status.
+- Created date.
+- Last updated date.
+
+## 5.2 Geographic Research Selection
+
+Support hierarchical geography.
+
+Example:
+
+Country → Province → District → Municipality → Ward → Neighborhood.
+
+Also support:
+
+- Custom geographical areas.
+- Multiple geographic areas in one research project.
+- Comparative research between municipalities or regions.
+- Geographic boundaries where permitted GIS data is available.
+
+Use PostGIS for spatial data support.
+
+A research project must not be limited to a single municipality.
+
+## 5.3 Research Questions
+
+Allow multiple research questions and topics per project.
+
+Example:
+
+- What are the most significant civic challenges?
+- What public concerns are emerging?
+- Which services appear to have delivery gaps?
+- What development priorities are identified in available evidence?
+- Which geographic areas have the greatest documented service gaps?
+- What institutional or policy factors may contribute to these challenges?
+
+Research questions must guide source discovery and analysis.
+
+## 5.4 Project Statuses
+
+Use:
+
+- Draft
+- Ready for Research
+- Researching
+- Data Review
+- Analysis
+- Awaiting Approval
+- Publication Draft
+- Completed
+- Archived
+
+Maintain project activity history.
+
+---
+
+# MODULE 3: DATA MANAGEMENT AND AI RESEARCH
+
+# 6. MANDATORY CURRENT REAL-WORLD DATA RESEARCH AGENT
+
+This is a core MVP capability.
+
+MGIDSS must not function merely as an AI document writer. It must have an actual research and evidence collection capability.
+
+## 6.1 Twelve-Month Research Rule
+
+For every new research project, the agent must prioritize real-world information from the 12 months preceding the research date.
+
+For example:
+
+Research date: 4 December 2026.
+
+Preferred evidence period: 4 December 2025 through 4 December 2026.
+
+The research system must record separately:
+
+- Research execution date.
+- Source publication date.
+- Underlying data collection period.
+- Source update date.
+- Evidence collection date.
+
+These dates are not interchangeable.
+
+The agent must prioritize the newest available information within the research period.
+
+Older information may be included for:
+
+- Historical comparisons.
+- Long-term trends.
+- Background information.
+- Policy history.
+- Context where newer data is unavailable.
+
+Older evidence must be clearly labelled and must not be presented as current.
+
+## 6.2 Research Source Categories
+
+The research agent should search accessible and relevant sources.
+
+### A. Government Sources
+
+- National statistics offices.
+- Government ministries.
+- Department websites.
+- Municipal websites.
+- Official municipal budgets.
+- Annual progress reports.
+- Development plans.
+- Public procurement information.
+- Publicly accessible government datasets.
+- Laws, regulations and policy documents.
+
+### B. Development Institutions
+
+Examples include:
+
+- United Nations agencies.
+- World Bank.
+- Asian Development Bank.
+- International development institutions.
+- National development organizations.
+- Publicly accessible development research repositories.
+
+### C. News and Media
+
+- Local newspapers.
+- National news organizations.
+- Regional news.
+- International media where relevant.
+- Publicly accessible news archives and feeds.
+
+### D. Academic and Research Sources
+
+- Academic publications.
+- University research.
+- Research institute reports.
+- Working papers.
+- Publicly accessible theses.
+- Institutional studies.
+
+### E. Economic and Social Data
+
+- Population.
+- Employment.
+- Inflation.
+- Income.
+- Poverty.
+- Public revenue.
+- Local economic activity.
+- Education.
+- Healthcare.
+- Infrastructure.
+- Public services.
+
+### F. Geographic and Environmental Data
+
+- Population distribution.
+- Land use.
+- Roads.
+- Infrastructure.
+- Administrative boundaries.
+- Environmental information.
+- Flood and disaster exposure.
+- Geographic accessibility.
+- Spatial service distribution.
+
+### G. Public Concerns
+
+Permitted sources may include:
+
+- Authorized public consultations.
+- Official complaint records.
+- Survey datasets.
+- Authorized public feedback exports.
+- Permitted public social-data APIs.
+- Licensed datasets.
+
+Social media must not be treated as a complete representation of public opinion.
+
+Do not scrape private profiles, private groups or restricted content. Do not bypass access controls, platform restrictions or licensing conditions.
+
+## 6.3 Research Agent Workflow
+
+The agent must execute the following workflow.
+
+1. Read project objectives, geography, topics and questions.
+2. Calculate the 12-month preferred evidence period.
+3. Develop a research search plan.
+4. Identify relevant source categories.
+5. Search accessible sources.
+6. Retrieve source documents or actual datasets where possible.
+7. Extract information and supporting passages.
+8. Record source provenance and dates.
+9. Check geographic relevance.
+10. Detect duplicate sources and records.
+11. Check source quality and permissions.
+12. Identify conflicting or incomplete information.
+13. Organize evidence by research question and topic.
+14. Identify possible civic issues and patterns.
+15. Generate evidence-linked findings.
+16. Present research limitations.
+17. Send findings for administrator review.
+
+The agent must save research execution records and allow the administrator to inspect its work.
+
+## 6.4 Source Registry
+
+Every source must have a source record containing:
+
+- Source name.
+- Publisher or organization.
+- Source URL.
+- Source type.
+- Geographic coverage.
+- Publication date.
+- Underlying data period.
+- Last-updated date.
+- Collection date.
+- Collection method.
+- License or permission status.
+- Data redistribution permission.
+- Reliability assessment.
+- Source verification status.
+- Retention requirements.
+- Notes.
+
+Source records must be reusable across projects when appropriate.
+
+## 6.5 Evidence Repository
+
+Every extracted evidence item must contain:
+
+- Evidence ID.
+- Project ID.
+- Source ID.
+- Research question.
+- Topic.
+- Extracted text or data.
+- Supporting passage or data reference.
+- Publication date.
+- Underlying data period.
+- Geographic reference.
+- Collection date.
+- Verification status.
+- Confidence assessment.
+- Evidence type.
+- Review status.
+
+Evidence types:
+
+- Verified fact.
+- Officially reported statistic.
+- Institutional statement.
+- Media report.
+- Citizen perception.
+- Survey result.
+- Analytical observation.
+- Unverified claim.
+- Historical evidence.
+
+Do not treat all evidence types as equally reliable.
+
+## 6.6 Evidence Verification
+
+Assess evidence using:
+
+- Source credibility.
+- Data recency.
+- Independent corroboration.
+- Methodology.
+- Data quality.
+- Geographic relevance.
+- Publication transparency.
+- Consistency with other available evidence.
+
+Use confidence levels:
+
+- High
+- Moderate
+- Low
+- Insufficient evidence
+
+Confidence levels must be supported by explainable criteria, not arbitrary AI-generated percentages.
+
+Important findings should be independently corroborated where possible.
+
+When sources disagree, preserve the disagreement and explain it rather than silently choosing one version.
+
+## 6.7 Research Limitations
+
+The system must explicitly report:
+
+- Missing data.
+- Inaccessible sources.
+- Failed retrieval attempts.
+- Geographic coverage gaps.
+- Outdated evidence.
+- Insufficient independent corroboration.
+- Potential source bias.
+- Incomplete datasets.
+
+The system must never claim exhaustive research when only limited sources were accessed.
+
+## 6.8 Data Import
+
+Support:
+
+- CSV
+- XLSX
+- XLS
+- PDF
+- DOCX
+- TXT
+- JSON
+- GeoJSON
+
+For every import:
+
+1. Validate file type and size.
+2. Scan for potentially unsafe content.
+3. Extract metadata.
+4. Extract structured or unstructured information.
+5. Detect duplicates.
+6. Identify geographic and date fields.
+7. Present extraction results for review.
+8. Save original files and extracted records.
+9. Link records to their research project and source.
+
+Do not execute uploaded files.
+
+Support manual entry when automated extraction fails.
+
+## 6.9 Data Processing
+
+Implement:
+
+- Data cleaning.
+- Normalization.
+- Duplicate detection.
+- Date validation.
+- Geographic tagging.
+- Topic classification.
+- Keyword extraction.
+- Document extraction.
+- Structured-data validation.
+- Evidence grouping.
+- Time-series preparation.
+- Dataset quality assessment.
+
+Use Python and Pandas where appropriate.
+
+---
+
+# MODULE 4: RESEARCH INTELLIGENCE
+
+# 7. AI-ASSISTED GOVERNANCE ANALYSIS
+
+The analysis engine must work from the project's collected evidence, not simply generate plausible-sounding text.
+
+## 7.1 Civic Issue Identification
+
+Identify and classify issues such as:
+
+- Roads and transportation.
+- Water supply.
+- Sanitation.
+- Waste management.
+- Drainage.
+- Flooding.
+- Education.
+- Healthcare.
+- Employment.
+- Agriculture.
+- Public safety.
+- Housing.
+- Urban planning.
+- Environment.
+- Public finance.
+- Service delivery.
+- Local economic development.
+- Governance and transparency.
+
+Allow administrators to create custom categories.
+
+Each identified issue should include:
+
+- Issue title.
+- Description.
+- Category.
+- Geographic relevance.
+- Supporting evidence.
+- Affected population, if reliably documented.
+- Date or period.
+- Severity assessment, with methodology.
+- Evidence confidence.
+- Research status.
+
+Do not invent affected population figures or severity measurements.
+
+## 7.2 Public Concern Analysis
+
+Where suitable data exists, analyze:
+
+- Repeated complaints.
+- Recurring themes.
+- Geographic concentration.
+- Reported service gaps.
+- Emerging concerns.
+- Changes over time.
+
+Always distinguish frequency in the collected dataset from actual population prevalence.
+
+## 7.3 Geographic Analysis
+
+Support:
+
+- Issue distribution.
+- Geographic clustering.
+- Area comparisons.
+- Service coverage gaps.
+- Infrastructure distribution.
+- Geographic vulnerability.
+- Map-based presentation.
+
+Use Leaflet and compatible OpenStreetMap services with required attribution and usage compliance.
+
+## 7.4 Root-Cause Analysis
+
+Provide structured analysis tools:
+
+- Five Whys.
+- Fishbone diagram.
+- Problem tree.
+- Cause-and-effect analysis.
+
+Every root-cause statement generated by AI must be classified as a hypothesis unless independently established by evidence.
+
+The administrator must be able to edit, reject or approve hypotheses.
+
+Never assign blame to identifiable people based on unverified online allegations.
+
+## 7.5 SWOT Analysis
+
+Generate evidence-linked:
+
+- Strengths.
+- Weaknesses.
+- Opportunities.
+- Threats.
+
+Every factor must include:
+
+- Factor description.
+- Explanation.
+- Supporting evidence.
+- Geographic context.
+- Confidence.
+- Review status.
+
+Allow manual additions and editing.
+
+## 7.6 TOWS Analysis
+
+Generate:
+
+- SO strategies: use strengths to capture opportunities.
+- WO strategies: address weaknesses through opportunities.
+- ST strategies: use strengths to reduce threats.
+- WT strategies: minimize weaknesses and avoid threats.
+
+Each strategy must link to relevant SWOT factors and supporting evidence.
+
+## 7.7 Policy Recommendations
+
+For every recommendation, provide:
+
+- Recommendation title.
+- Problem addressed.
+- Supporting evidence.
+- Strategic rationale.
+- Proposed action.
+- Responsible institution or stakeholder, where known.
+- Potential implementation period.
+- Resource considerations.
+- Expected outcomes.
+- Risks and limitations.
+- Suggested indicators.
+- Priority classification.
+
+Do not present speculative costs, implementation capacity or outcomes as verified facts.
+
+## 7.8 Human Approval
+
+The administrator must approve important findings before they are included in final publications.
+
+Statuses:
+
+- AI Draft
+- Under Review
+- Approved
+- Rejected
+- Revised
+- Published
+
+Maintain version history and reviewer activity.
+
+---
+
+# MODULE 5: PUBLICATION STUDIO
+
+# 8. RESEARCH PUBLICATION GENERATION
+
+The Publication Studio converts approved research into professional publications.
+
+It must support three primary publication products.
+
+## 8.1 Product A: Geographic Governance Research Report
+
+Suggested structure:
+
+1. Cover Page
+2. Title Page
+3. Executive Summary
+4. Table of Contents
+5. Introduction
+6. Geographic Profile
+7. Research Background
+8. Research Objectives
+9. Research Questions
+10. Methodology
+11. Data Sources
+12. Evidence Period
+13. Public Concerns
+14. Civic Issue Analysis
+15. Geographic Findings
+16. Root-Cause Hypotheses
+17. SWOT Analysis
+18. TOWS Strategies
+19. Policy Recommendations
+20. Implementation Considerations
+21. Conclusion
+22. References
+23. Appendices
+
+## 8.2 Product B: Academic Research Paper
+
+Suggested structure:
+
+1. Title
+2. Abstract
+3. Keywords
+4. Introduction
+5. Research Problem
+6. Objectives
+7. Literature Review
+8. Methodology
+9. Results
+10. Discussion
+11. Conclusion
+12. Limitations
+13. References
+14. Appendices
+
+Academic integrity is mandatory.
+
+Never fabricate:
+
+- Academic literature.
+- Authors.
+- Journal names.
+- DOI numbers.
+- Citations.
+- Research participants.
+- Statistical results.
+- Methodological findings.
+
+Clearly identify AI-assisted content and require human review.
+
+## 8.3 Product C: Executive Policy Brief
+
+Suggested structure:
+
+1. Cover
+2. Executive Summary
+3. Main Findings
+4. Priority Problems
+5. Supporting Evidence
+6. Strategic Implications
+7. Policy Options
+8. Proposed Actions
+9. Expected Outcomes
+10. References
+
+## 8.4 Publication Editor
+
+Implement an editable publication workspace.
+
+Features:
+
+- Edit titles and headings.
+- Edit individual sections.
+- Add or remove sections.
+- Reorder sections.
+- Add tables.
+- Add charts.
+- Add maps.
+- Add images.
+- Add references.
+- Add appendices.
+- Edit captions.
+- Configure branding.
+- Save drafts.
+- Preview publications.
+- Manage versions.
+
+AI regeneration must never silently overwrite manually edited content.
+
+Use section-level generation and version control.
+
+## 8.5 Publication Design
+
+Support:
+
+- Professional cover pages.
+- Organization branding.
+- Logo placement.
+- Color and typography configuration.
+- Headers and footers.
+- Page numbering.
+- Table of contents.
+- Figures and tables.
+- Source references.
+- Appendices.
+- Consistent page layout.
+
+The publication must be suitable for government, academic and institutional audiences.
+
+## 8.6 Export
+
+Support:
+
+- Standard PDF.
+- Print-ready PDF.
+
+The PDF must preserve page layouts, fonts, tables, figures and references.
+
+Include:
+
+- Page size configuration.
+- Margins.
+- Image quality.
+- Page numbering.
+- Embedded fonts where licensing permits.
+- Print bleed settings where needed.
+
+Validate PDF output before marking a publication as ready.
+
+## 8.7 Publication Versioning
+
+Maintain:
+
+- Publication ID.
+- Project ID.
+- Publication type.
+- Version number.
+- Created date.
+- Modified date.
+- Approval status.
+- Exported files.
+- Revision notes.
+
+Published versions must remain identifiable even after later edits.
+
+---
+
+# MODULE 6: PUBLICATION SALES AND ORDERS
+
+# 9. DIGITAL AND PRINT PUBLICATION COMMERCE
+
+The MVP must allow the administrator to sell research publications.
+
+## 9.1 Publication Catalog
+
+Each listing should include:
+
+- Publication title.
+- Description.
+- Cover image.
+- Publication type.
+- Geography.
+- Publication date.
+- Author or publishing organization.
+- Digital price.
+- Printed price.
+- Available formats.
+- Publication file.
+- Listing status.
+
+Statuses:
+
+- Draft
+- Published
+- Unlisted
+- Archived
+
+## 9.2 Product Formats
+
+Support:
+
+- Digital PDF.
+- Print-ready PDF.
+- Physical printed publication.
+
+## 9.3 Customers
+
+Record:
+
+- Customer name.
+- Email.
+- Phone.
+- Organization.
+- Billing information where necessary.
+- Delivery address for print orders.
+- Customer notes.
+
+Collect only information needed for legitimate business operations.
+
+## 9.4 Orders
+
+An order must include:
+
+- Order number.
+- Customer.
+- Order date.
+- Order items.
+- Publication format.
+- Quantity.
+- Unit price.
+- Subtotal.
+- Discount, if applicable.
+- Tax, if applicable.
+- Shipping charge, if applicable.
+- Grand total.
+- Payment status.
+- Fulfilment status.
+- Delivery information.
+- Internal notes.
+
+## 9.5 Payments
+
+Initially support manual payment recording.
+
+Payment fields:
+
+- Payment reference.
+- Order ID.
+- Amount.
+- Payment method.
+- Payment date.
+- Payment status.
+- Notes.
+
+Do not mark an order paid unless payment has actually been verified.
+
+No live payment gateway is mandatory for the MVP.
+
+## 9.6 Fulfilment
+
+Digital fulfilment:
+
+- Record digital delivery status.
+- Protect downloadable files.
+- Provide authorized delivery links.
+
+Printed fulfilment:
+
+- Record printing status.
+- Record dispatch status.
+- Store delivery details.
+- Track fulfilment notes.
+
+## 9.7 Invoices
+
+Generate downloadable invoices containing:
+
+- Seller information.
+- Customer information.
+- Invoice number.
+- Date.
+- Order items.
+- Quantity.
+- Prices.
+- Applicable tax.
+- Total.
+- Payment status.
+
+Support PDF invoices.
+
+---
+
+# 10. TECHNICAL ARCHITECTURE
+
+## 10.1 Architecture Style
+
+Use a modular monolith.
+
+Do not build microservices for the MVP.
+
+The application must have clear boundaries between frontend, API, business services, data processing, AI orchestration, persistence and publication generation.
+
+## 10.2 Recommended Technology Stack
+
+### Frontend
+
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Accessible UI component library.
+- Recharts.
+- Leaflet.
+
+### Backend
+
+- Python.
+- FastAPI.
+- Pydantic.
+- SQLAlchemy.
+
+### Database
+
+- PostgreSQL.
+- PostGIS.
+- Optional pgvector.
+
+### AI and Research
+
+- Ollama for local model inference.
+- Commercially permitted open-weight models.
+- Python NLP libraries.
+- Embedding models.
+- Retrieval-Augmented Generation (RAG).
+- Provider abstraction layer.
+
+### Data Processing
+
+- Pandas.
+- Appropriate document extraction libraries.
+- Validation and normalization utilities.
+
+### Publication Generation
+
+- HTML-to-PDF or an equivalent reliable PDF-generation approach.
+- A publication template engine.
+- Document rendering and validation services.
+
+### Infrastructure
+
+- Docker.
+- Docker Compose.
+- Nginx.
+- Ubuntu server.
+- Let's Encrypt.
+- PostgreSQL backups.
+
+## 10.3 AI Provider Abstraction
+
+Do not hard-code the application to a single AI provider.
+
+Define an AI provider interface that supports:
+
+- Local Ollama.
+- Optional external AI providers in the future.
+- Model selection.
+- Model availability checks.
+- Token and resource monitoring where supported.
+- Execution logs.
+- Error handling.
+
+Local AI should be preferred during development and for cost control.
+
+Verify commercial licensing of every model and embedding model used.
+
+The system must continue to support manual research and analysis when AI is unavailable.
+
+## 10.4 Research Provider Abstraction
+
+Web research must also use an abstraction layer.
+
+Support configurable search and retrieval providers.
+
+Possible integration categories:
+
+- Web search APIs.
+- Official government APIs.
+- Open-data portals.
+- News RSS feeds.
+- Institutional repositories.
+- Authorized social-data access.
+- Direct document imports.
+
+Do not make the entire product dependent on a single search provider.
+
+Track provider availability, errors, rate limits and usage.
+
+A search result is a discovery lead, not automatically verified evidence.
+
+## 10.5 Application Structure
+
+Recommended repository organization:
+
+    mgidss/
+    ├── frontend/
+    │   ├── app/
+    │   ├── components/
+    │   ├── features/
+    │   ├── hooks/
+    │   ├── lib/
+    │   └── types/
+    │
+    ├── backend/
+    │   ├── app/
+    │   │   ├── api/
+    │   │   ├── core/
+    │   │   ├── models/
+    │   │   ├── schemas/
+    │   │   ├── services/
+    │   │   ├── repositories/
+    │   │   ├── research/
+    │   │   ├── intelligence/
+    │   │   ├── publications/
+    │   │   ├── commerce/
+    │   │   └── workers/
+    │   ├── migrations/
+    │   └── tests/
+    │
+    ├── storage/
+    │   ├── uploads/
+    │   ├── publications/
+    │   └── backups/
+    │
+    ├── infrastructure/
+    │   ├── docker/
+    │   ├── nginx/
+    │   └── deployment/
+    │
+    ├── docs/
+    ├── scripts/
+    ├── docker-compose.yml
+    ├── .env.example
+    ├── README.md
+    └── AGENTS.md
+
+Adjust the structure when justified, but preserve modular boundaries.
+
+---
+
+# 11. DATABASE DESIGN
+
+Use PostgreSQL with SQLAlchemy models and Alembic migrations.
+
+Create normalized tables with foreign keys, indexes and appropriate constraints.
+
+## 11.1 Core Tables
+
+### Identity
+
+- users
+- user_sessions
+- audit_logs
+
+### Geography
+
+- geographic_entities
+- geographic_boundaries
+- geographic_relationships
+
+### Research
+
+- research_projects
+- research_questions
+- research_topics
+- research_objectives
+- research_project_geographies
+
+### Sources and Data
+
+- data_sources
+- source_permissions
+- imported_datasets
+- imported_documents
+- dataset_records
+- extracted_documents
+- evidence_records
+- evidence_geographies
+
+### Research Intelligence
+
+- civic_issue_categories
+- civic_issues
+- issue_evidence
+- root_cause_hypotheses
+- root_cause_evidence
+- swot_assessments
+- swot_factors
+- tows_strategies
+- policy_recommendations
+- research_findings
+- finding_evidence
+- research_analysis_versions
+
+### AI Execution
+
+- ai_providers
+- ai_execution_logs
+- research_runs
+- research_run_sources
+- research_run_errors
+
+### Publications
+
+- publications
+- publication_sections
+- publication_versions
+- publication_files
+- publication_references
+- publication_templates
+
+### Commerce
+
+- customers
+- orders
+- order_items
+- payments
+- invoices
+- fulfilment_records
+
+### System
+
+- system_settings
+- notification_records
+- background_tasks
+
+## 11.2 Database Requirements
+
+- Use UUID primary keys where appropriate.
+- Use foreign keys and referential integrity.
+- Add indexes for frequently queried columns.
+- Index project, geography, source, date and status fields.
+- Use PostGIS geometry types for boundaries.
+- Store structured metadata in JSONB where appropriate.
+- Maintain timestamps.
+- Maintain audit history for important changes.
+- Use migrations for all schema changes.
+- Never depend on manually edited production schemas.
+
+Every research finding must remain traceable to its evidence and sources.
+
+Every publication must remain traceable to its originating research project and approved research version.
+
+---
+
+# 12. API DESIGN
+
+Use FastAPI with versioned endpoints.
+
+Base path:
+
+    /api/v1/
+
+Suggested endpoint groups:
+
+## Authentication
+
+    POST /auth/login
+    POST /auth/logout
+    GET  /auth/me
+    POST /auth/password-reset
+
+## Dashboard
+
+    GET /dashboard/summary
+    GET /dashboard/activity
+
+## Research Projects
+
+    GET    /projects
+    POST   /projects
+    GET    /projects/{project_id}
+    PATCH  /projects/{project_id}
+    DELETE /projects/{project_id}
+
+## Geography
+
+    GET  /geographies
+    POST /geographies
+    GET  /geographies/{geography_id}
+    GET  /geographies/{geography_id}/children
+
+## Sources
+
+    GET  /sources
+    POST /sources
+    GET  /sources/{source_id}
+    PATCH /sources/{source_id}
+
+## Imports
+
+    POST /imports/upload
+    GET  /imports
+    GET  /imports/{import_id}
+    POST /imports/{import_id}/validate
+    POST /imports/{import_id}/process
+
+## Research Agent
+
+    POST /research-runs
+    GET  /research-runs
+    GET  /research-runs/{run_id}
+    POST /research-runs/{run_id}/cancel
+    GET  /research-runs/{run_id}/sources
+    GET  /research-runs/{run_id}/errors
+
+## Evidence
+
+    GET   /evidence
+    GET   /evidence/{evidence_id}
+    PATCH /evidence/{evidence_id}
+    POST  /evidence/{evidence_id}/approve
+    POST  /evidence/{evidence_id}/reject
+
+## Intelligence
+
+    GET  /issues
+    POST /issues
+    GET  /findings
+    POST /analysis/swot
+    POST /analysis/tows
+    POST /analysis/root-causes
+    POST /analysis/policy-recommendations
+
+## Publications
+
+    GET   /publications
+    POST  /publications
+    GET   /publications/{publication_id}
+    PATCH /publications/{publication_id}
+    POST  /publications/{publication_id}/generate
+    POST  /publications/{publication_id}/export
+    GET   /publications/{publication_id}/versions
+
+## Sales
+
+    GET  /customers
+    POST /customers
+    GET  /orders
+    POST /orders
+    GET  /orders/{order_id}
+    PATCH /orders/{order_id}
+    POST /orders/{order_id}/payments
+    POST /orders/{order_id}/fulfilment
+    GET  /invoices/{invoice_id}
+
+These endpoints are architectural targets. Implement request validation, authorization, error handling, pagination and tests.
+
+Long-running research and PDF-generation operations should execute asynchronously through background jobs. Provide status and progress endpoints.
+
+---
+
+# 13. FRONTEND NAVIGATION AND UX
+
+Use a clean, professional and responsive interface appropriate for government and institutional research.
+
+Primary navigation:
+
+1. Dashboard
+2. Research Projects
+3. Data Sources
+4. AI Research
+5. Publications
+6. Sales and Orders
+7. Settings
+
+## 13.1 Research Project Workspace
+
+Each project should provide tabs or clearly organized sections:
+
+- Overview
+- Research Scope
+- Geography
+- Research Questions
+- Sources
+- Imported Data
+- Evidence
+- Civic Issues
+- Root Causes
+- SWOT
+- TOWS
+- Policy Recommendations
+- Publications
+- Activity History
+
+## 13.2 Research Progress
+
+Display meaningful research stages:
+
+- Scope defined.
+- Sources discovered.
+- Evidence collected.
+- Evidence validated.
+- Issues identified.
+- Analysis completed.
+- Findings reviewed.
+- Publication prepared.
+
+Progress must reflect actual task states, not decorative progress indicators.
+
+## 13.3 Interface Requirements
+
+- Responsive desktop and tablet design.
+- Clear navigation.
+- Accessible forms.
+- Search and filters.
+- Pagination.
+- Loading states.
+- Error states.
+- Empty states.
+- Confirmation for destructive actions.
+- Visible research status.
+- Evidence source links.
+- Editable research outputs.
+
+No fake buttons or nonfunctional navigation.
+
+---
+
+# 14. RESPONSIBLE AI AND RESEARCH INTEGRITY
+
+These requirements are mandatory.
+
+## 14.1 No Fabricated Evidence
+
+The agent must not invent:
+
+- Statistics.
+- Data sources.
+- Publication titles.
+- Citations.
+- URLs.
+- Authors.
+- Research results.
+- Survey responses.
+- Geographic observations.
+
+## 14.2 Evidence Classification
+
+Always distinguish:
+
+1. Verified facts.
+2. Officially reported information.
+3. Public perceptions.
+4. Media-reported claims.
+5. Analytical observations.
+6. Unverified claims.
+7. Root-cause hypotheses.
+8. Policy recommendations.
+
+## 14.3 Source Rights
+
+Maintain separate permissions for:
+
+- Research and analysis.
+- Storage.
+- Internal display.
+- Quotation.
+- Redistribution.
+- Publication.
+
+The fact that information is publicly visible does not automatically grant permission to scrape or republish it.
+
+Respect copyright, privacy, source licenses, API conditions and data retention requirements.
+
+## 14.4 AI Transparency
+
+Store:
+
+- Model name.
+- Model version where available.
+- Provider.
+- Prompt or task version.
+- Execution date.
+- Input references.
+- Output references.
+- Errors.
+- Review status.
+
+Keep sensitive information out of external AI providers unless explicitly authorized.
+
+## 14.5 Human Oversight
+
+AI outputs must remain drafts until reviewed and approved by the administrator.
+
+The platform must never imply that an AI-generated report is an official municipal finding unless authorized and approved by the relevant institution.
+
+---
+
+# 15. SECURITY AND DATA PROTECTION
+
+Implement:
+
+- HTTPS.
+- Secure cookies.
+- Password hashing.
+- Input validation.
+- SQL injection protection.
+- XSS protection.
+- CSRF protection where applicable.
+- Upload validation.
+- File-size limits.
+- Safe document processing.
+- Rate limiting.
+- Authorization checks.
+- Secret management through environment variables.
+- Database backups.
+- Audit logs.
+- Secure download links.
+- Error handling that does not expose secrets.
+
+Do not commit credentials, API keys or production data to Git.
+
+Separate development, testing and production environments.
+
+Provide a retention and deletion strategy for uploaded source files, customer records and research evidence.
+
+---
+
+# 16. INFRASTRUCTURE AND DEPLOYMENT
+
+## 16.1 Development
+
+Develop locally first.
+
+Use Docker Compose to run:
+
+- Frontend.
+- Backend.
+- PostgreSQL/PostGIS.
+- Background worker.
+- Optional Ollama service.
+- Supporting services when required.
+
+Do not require paid hosting or AI APIs for local development.
+
+## 16.2 Initial Production
+
+The initial production environment may use:
+
+- Existing domain: palpalai.com.
+- Existing domain registrar/DNS provider.
+- Ubuntu EC2 server, subject to cost and eligibility checks.
+- Docker Compose.
+- Nginx.
+- Let's Encrypt.
+- PostgreSQL on the same server for the initial MVP.
+- Scheduled and tested database backups.
+- Persistent file storage.
+
+Avoid unnecessary managed services and expensive architecture for the initial release.
+
+Do not assume AWS hosting is free. Check the actual account eligibility, pricing, storage, bandwidth and resource requirements before deployment.
+
+## 16.3 Deployment Requirements
+
+Provide:
+
+- Production Docker configuration.
+- Nginx configuration.
+- HTTPS setup.
+- Environment-variable documentation.
+- Database migration procedure.
+- Backup procedure.
+- Restore procedure.
+- Application restart procedure.
+- Log access instructions.
+- Health checks.
+- Deployment checklist.
+
+Backups must be tested through restoration, not merely scheduled.
+
+---
+
+# 17. TESTING AND QUALITY ASSURANCE
+
+Implement automated tests and manual acceptance checks.
+
+## 17.1 Backend Tests
+
+Test:
+
+- Authentication.
+- Project creation and editing.
+- Geographic relationships.
+- Data imports.
+- Evidence extraction.
+- Source metadata.
+- Research run management.
+- Evidence approval.
+- SWOT generation.
+- TOWS generation.
+- Recommendation generation.
+- Publication versioning.
+- PDF export.
+- Customer and order management.
+- Payment recording.
+- Invoice generation.
+
+## 17.2 Frontend Tests
+
+Test:
+
+- Navigation.
+- Forms.
+- Validation.
+- Loading states.
+- Error handling.
+- Search and filtering.
+- Evidence review.
+- Publication editing.
+- PDF export workflow.
+- Order management.
+
+## 17.3 Research Agent Tests
+
+Create test cases for:
+
+- Recent source discovery.
+- Older source identification.
+- Incorrect publication dates.
+- Data period versus publication date.
+- Duplicate evidence.
+- Conflicting statistics.
+- Geographic mismatch.
+- Missing sources.
+- Unavailable websites.
+- Search-provider failure.
+- Insufficient evidence.
+- Unsupported claims.
+- Fabricated citation prevention.
+
+## 17.4 Publication Tests
+
+Verify:
+
+- Table of contents.
+- Page numbering.
+- Font embedding.
+- References.
+- Tables.
+- Charts.
+- Maps.
+- Image quality.
+- Page breaks.
+- Print layout.
+- Correct version export.
+
+---
+
+# 18. IMPLEMENTATION MILESTONES
+
+Implement sequentially and keep the application runnable after every milestone.
+
+## Milestone 1: Project Foundation
+
+Deliver:
+
+- Repository structure.
+- AGENTS.md.
+- README.md.
+- Architecture documentation.
+- Frontend foundation.
+- Backend foundation.
+- Database connection.
+- Docker Compose.
+- Authentication.
+- Initial dashboard.
+
+## Milestone 2: Research Project Management
+
+Deliver:
+
+- Project CRUD.
+- Geographic hierarchy.
+- Research objectives.
+- Research questions.
+- Topics.
+- Research period configuration.
+- Project workspace.
+
+## Milestone 3: Data Management
+
+Deliver:
+
+- Source registry.
+- File upload.
+- CSV and Excel imports.
+- PDF and DOCX extraction.
+- Data validation.
+- Document management.
+- Evidence repository.
+- Source provenance.
+
+## Milestone 4: Current-Data Research Agent
+
+Deliver:
+
+- Research planning.
+- Web search integration.
+- Source discovery.
+- Document retrieval.
+- Source metadata extraction.
+- Twelve-month filtering.
+- Evidence extraction.
+- Deduplication.
+- Geographic relevance checks.
+- Verification workflow.
+- Research execution logs.
+- Progress tracking.
+- Research limitation reporting.
+
+This milestone is especially important. Demonstrate that the agent retrieves actual accessible sources and produces traceable evidence before moving to advanced AI analysis.
+
+## Milestone 5: Research Intelligence
+
+Deliver:
+
+- Civic issue identification.
+- Topic classification.
+- Public concern analysis.
+- Geographic analysis.
+- Root-cause tools.
+- SWOT.
+- TOWS.
+- Policy recommendations.
+- Human approval workflow.
+
+## Milestone 6: Publication Studio
+
+Deliver:
+
+- Report templates.
+- Academic paper templates.
+- Executive brief templates.
+- Editable sections.
+- References.
+- Charts.
+- Maps.
+- Cover design.
+- Versioning.
+- PDF export.
+- Print-ready PDF.
+
+## Milestone 7: Publication Sales
+
+Deliver:
+
+- Publication catalog.
+- Digital and print pricing.
+- Customer management.
+- Order management.
+- Manual payment records.
+- Fulfilment.
+- PDF invoices.
+
+## Milestone 8: Testing and Deployment
+
+Deliver:
+
+- Automated tests.
+- Security review.
+- Performance review.
+- Backup and restore testing.
+- Production configuration.
+- Domain configuration.
+- HTTPS.
+- Deployment documentation.
+- Final acceptance testing.
+
+Estimated development effort: approximately 28–42 working days for a focused solo developer using AI-assisted development. This is a planning estimate, not a delivery guarantee.
+
+---
+
+# 19. MVP ACCEPTANCE CRITERIA
+
+The MVP is not complete simply because its dashboard looks finished.
+
+It must pass the following practical workflow.
+
+## End-to-End Acceptance Test
+
+1. Administrator logs in securely.
+2. Administrator creates a research project.
+3. Administrator selects a supported geography.
+4. Administrator enters research objectives and questions.
+5. Administrator starts research.
+6. The agent searches real accessible sources.
+7. The agent prioritizes the preceding 12 months.
+8. The agent records publication dates and underlying data periods.
+9. The agent retrieves source information and supporting evidence.
+10. The agent identifies missing, conflicting or outdated data.
+11. The administrator reviews and approves evidence.
+12. The analysis engine identifies governance issues.
+13. The agent prepares root-cause hypotheses.
+14. The agent generates evidence-linked SWOT and TOWS.
+15. The agent prepares policy recommendations.
+16. The administrator edits and approves findings.
+17. The Publication Studio generates a research report.
+18. The administrator edits the report and exports a PDF.
+19. The administrator creates a publication listing.
+20. A customer and order can be recorded.
+21. Payment can be manually recorded.
+22. An invoice can be generated.
+23. The system retains source-to-evidence-to-finding-to-publication traceability.
+
+The acceptance test must be demonstrated with actual accessible research sources, not only synthetic demo data.
+
+---
+
+# 20. DEVELOPMENT RULES FOR GOOGLE ANTIGRAVITY
+
+Antigravity must act as an implementation assistant, not merely a document generator.
+
+Follow these instructions:
+
+1. Inspect the existing workspace before making changes.
+2. Preserve useful existing code and configuration.
+3. Create or update AGENTS.md with project-specific development rules.
+4. Create README.md and technical documentation.
+5. Maintain architecture, database, API, security and deployment documentation.
+6. Maintain an implementation-status document.
+7. Implement the MVP sequentially using the milestones in this specification.
+8. Do not attempt to build the deferred global subscription platform.
+9. Do not replace functional implementations with static mockups.
+10. Do not create buttons that have no working action.
+11. Use real database records and real API integrations.
+12. Label synthetic demonstration records clearly.
+13. Use database migrations for schema changes.
+14. Add tests for implemented functionality.
+15. Keep the application runnable after each milestone.
+16. Record known limitations honestly.
+17. Prefer free and commercially permitted tools.
+18. Avoid making paid APIs mandatory.
+19. Make AI and web research providers replaceable.
+20. Never fabricate research sources or findings.
+21. Do not expose credentials or secrets.
+22. Do not deploy to paid infrastructure without an explicit deployment and cost review.
+
+After each milestone, report:
+
+- What was implemented.
+- Files and modules changed.
+- Database changes.
+- APIs implemented.
+- Tests executed and their results.
+- Known issues.
+- Remaining work.
+- Instructions to run the application.
+
+Do not mark a feature complete merely because its UI exists.
+
+If a required external API or service needs credentials, implement the integration interface, configuration instructions, graceful unavailable state and a manual alternative. Do not fabricate successful external access.
+
+---
+
+# 21. REQUIRED PROJECT DOCUMENTATION
+
+Maintain these documents in the repository:
+
+    docs/
+    ├── PRODUCT_REQUIREMENTS.md
+    ├── SOFTWARE_ARCHITECTURE.md
+    ├── DATABASE_DESIGN.md
+    ├── API_SPECIFICATION.md
+    ├── RESEARCH_AGENT_SPECIFICATION.md
+    ├── EVIDENCE_AND_SOURCE_POLICY.md
+    ├── AI_GOVERNANCE.md
+    ├── PUBLICATION_SPECIFICATION.md
+    ├── COMMERCE_SPECIFICATION.md
+    ├── SECURITY_POLICY.md
+    ├── DEPLOYMENT_GUIDE.md
+    ├── TESTING_STRATEGY.md
+    ├── IMPLEMENTATION_STATUS.md
+    └── CHANGELOG.md
+
+Documentation must reflect the actual implementation, not only the intended design.
+
+Update IMPLEMENTATION_STATUS.md at the end of every milestone.
+
+---
+
+# 22. FINAL PRODUCT PRINCIPLES
+
+MGIDSS must follow these principles:
+
+**Real research over generated assumptions.** The research agent must retrieve and analyze actual accessible information.
+
+**Recent evidence over stale information.** Prioritize the preceding 12 months and disclose when newer data is unavailable.
+
+**Traceability over unsupported conclusions.** Significant findings must link to their supporting sources and evidence.
+
+**Human judgment over automatic publication.** The administrator reviews and approves research findings.
+
+**Practical development over unnecessary complexity.** Build a modular monolith and avoid expensive infrastructure until justified.
+
+**Commercial quality over superficial completion.** Publications must be professionally formatted, evidence-based and suitable for institutional audiences.
+
+**Future extensibility without premature development.** Keep the architecture ready for future public subscriptions, institutional users and municipal workspaces.
+
+---
+
+# FINAL DEVELOPMENT DIRECTIVE
+
+Build MGIDSS as a working, commercially usable, private Governance Research and Publication Studio.
+
+The initial product must allow one administrator to research any supported geography, collect current real-world evidence, analyze governance challenges, prepare evidence-based strategies and recommendations, publish professional reports and papers, and sell digital or printed publications.
+
+The twelve-month current-data research agent and evidence traceability are mandatory core capabilities.
+
+Prioritize reliability, research integrity, low operating cost, maintainable code, security and professional publication quality.
+
+Start by inspecting the existing project, documenting the architecture and establishing the foundation. Then implement the milestones sequentially.
+
+Do not stop after producing plans or mockups. Build, test and document the actual working application.
