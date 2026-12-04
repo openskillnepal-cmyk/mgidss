@@ -28,3 +28,9 @@
 - `imported_documents` (expanded): `source_id`, `storage_key`, `file_size_bytes`, `file_hash` (SHA-256), `is_duplicate`, `duplicate_of_id`, `extracted_text`, `metadata_json`, `error_message`, `uploaded_by`, `processed_at`.
 - `imported_datasets` & `dataset_records`: Structured dataset metadata, detected columns/dtypes, row counts (`row_count`, `valid_row_count`, `rejected_row_count`, `skipped_row_count`), `validation_errors_json`, and row-level `raw_data`/`normalized_data`/`row_hash`.
 - `evidence_records` (expanded) & `evidence_geographies`: Traceable evidence linked to project, source, document/dataset, and multiple geographic entities, with `content_hash` and non-auto-upgraded `verification_status`.
+
+## Milestone 4 Tables (`0004_m4_research_agent`)
+- `research_runs` (expanded): `execution_date`, `preferred_period_start`, `preferred_period_end`, `search_plan_json`, `progress_stage`, `progress_percent`, `sources_discovered_count`, `sources_in_window_count`, `sources_outdated_count`, `evidence_extracted_count`, `limitations_json`, `initiated_by`.
+- `research_run_sources`: Discovered/evaluated sources per run with `in_preferred_window`, `is_historical_or_outdated`, `is_duplicate`, `geographic_match`, and `retrieval_status`.
+- `research_run_errors`: Explicit provider/retrieval errors per run.
+- `ai_providers` & `ai_execution_logs`: AI provider availability and auditable execution/fallback logs.

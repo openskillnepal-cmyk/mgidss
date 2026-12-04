@@ -1,4 +1,5 @@
 import type {
+  AIProviderStatus,
   ActivityItem,
   DashboardSummary,
   DataSource,
@@ -15,6 +16,9 @@ import type {
   ResearchProjectDetail,
   ResearchProjectSummary,
   ResearchQuestion,
+  ResearchRun,
+  ResearchRunError,
+  ResearchRunSource,
   ResearchTopic,
   UserProfile,
 } from "@/types/api";
@@ -259,4 +263,29 @@ export const api = {
     }),
   deleteEvidence: (id: string) =>
     request<{ message: string }>(`/evidence/${id}`, { method: "DELETE" }),
+  approveEvidence: (id: string) =>
+    request<EvidenceRecord>(`/evidence/${id}/approve`, { method: "POST" }),
+  rejectEvidence: (id: string) =>
+    request<EvidenceRecord>(`/evidence/${id}/reject`, { method: "POST" }),
+
+  // Research Agent Runs
+  aiStatus: () => request<AIProviderStatus>("/research-runs/ai-status"),
+  listResearchRuns: (projectId?: string) => {
+    const qs = projectId ? `?project_id=${projectId}` : "";
+    return request<ResearchRun[]>(`/research-runs${qs}`);
+  },
+  startResearchRun: (input: {
+    project_id: string;
+    enable_web_search?: boolean;
+    rss_feed_urls?: string[];
+    max_results_per_query?: number;
+  }) =>
+    request<ResearchRun>("/research-runs", {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
+  getResearchRunSources: (runId: string) =>
+    request<ResearchRunSource[]>(`/research-runs/${runId}/sources`),
+  getResearchRunErrors: (runId: string) =>
+    request<ResearchRunError[]>(`/research-runs/${runId}/errors`),
 };

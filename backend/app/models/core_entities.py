@@ -219,7 +219,7 @@ class EvidenceRecord(Base):
 
 
 class ResearchRun(Base):
-    """Baseline research run execution table (expanded in Milestone 4)."""
+    """Current-data research agent execution record with 12-month window and limitations."""
 
     __tablename__ = "research_runs"
 
@@ -228,9 +228,26 @@ class ResearchRun(Base):
         Uuid(as_uuid=True), ForeignKey("research_projects.id", ondelete="CASCADE"), nullable=True, index=True
     )
     status: Mapped[str] = mapped_column(String(50), nullable=False, default="Queued", index=True)
+    execution_date: Mapped[date] = mapped_column(Date, nullable=False, default=today_utc_date)
+    preferred_period_start: Mapped[date | None] = mapped_column(Date, nullable=True)
+    preferred_period_end: Mapped[date | None] = mapped_column(Date, nullable=True)
+    search_plan_json: Mapped[dict | None] = mapped_column(JSONVariant, nullable=True)
+    progress_stage: Mapped[str] = mapped_column(String(80), nullable=False, default="Initialized")
+    progress_percent: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    sources_discovered_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    sources_in_window_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    sources_outdated_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    evidence_extracted_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    limitations_json: Mapped[list | None] = mapped_column(JSONVariant, nullable=True)
+    initiated_by: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow, onupdate=utcnow
+    )
 
 
 class Publication(Base):

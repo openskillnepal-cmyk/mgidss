@@ -72,3 +72,35 @@ def delete_evidence(
 ) -> MessageResponse:
     evidence_service.delete_evidence(db, evidence_id, current[0])
     return MessageResponse(message="Evidence record deleted.")
+
+
+@router.post("/{evidence_id}/approve", response_model=EvidenceResponse)
+def approve_evidence(
+    evidence_id: UUID,
+    current: tuple[User, UserSession] = Depends(get_current_session),
+    db: Session = Depends(get_db),
+) -> EvidenceResponse:
+    from app.schemas.data_management import EvidenceUpdate
+
+    return evidence_service.update_evidence(
+        db,
+        evidence_id,
+        EvidenceUpdate(review_status="Approved", verification_status="Verified"),
+        current[0],
+    )
+
+
+@router.post("/{evidence_id}/reject", response_model=EvidenceResponse)
+def reject_evidence(
+    evidence_id: UUID,
+    current: tuple[User, UserSession] = Depends(get_current_session),
+    db: Session = Depends(get_db),
+) -> EvidenceResponse:
+    from app.schemas.data_management import EvidenceUpdate
+
+    return evidence_service.update_evidence(
+        db,
+        evidence_id,
+        EvidenceUpdate(review_status="Rejected", verification_status="Rejected"),
+        current[0],
+    )

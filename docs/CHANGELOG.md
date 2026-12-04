@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0] - 2026-12-04 (Milestone 4: Current-Data Research Agent)
+- Added Alembic migration `0004_m4_research_agent` (`research_runs` expanded, `research_run_sources`, `research_run_errors`, `ai_providers`, `ai_execution_logs`).
+- Implemented replaceable `BaseAIProvider` (`OllamaAIProvider`, `DeterministicNoAIProvider`) and `BaseSearchProvider` (`RSSFeedSearchProvider`, `PublicWebSearchProvider`).
+- Implemented 17-step Current-Data Research Agent (`backend/app/research/agent.py`) enforcing the 12-month preferred period, historical labelling, geographic relevance, deduplication, conflict detection, explainable confidence rubric, and explicit limitation reporting.
+- Added `/api/v1/research-runs/*` and `/api/v1/evidence/{id}/approve|reject` endpoints.
+- Implemented `/research` frontend workspace for launching research runs, inspecting run sources/errors/limitations, and approving/rejecting evidence.
+- Expanded backend `pytest` suite (14/14 passing) and frontend `vitest` suite (5/5 passing).
+
 ## [0.3.0] - 2026-12-04 (Milestone 3: Data Management and Evidence Foundation)
 - Added Alembic migration `0003_m3_data_evidence` (`data_sources`, `project_sources`, expanded `imported_documents`, `imported_datasets`, `dataset_records`, expanded `evidence_records`, `evidence_geographies`).
 - Implemented `StorageBackend` / `LocalStorageBackend` abstraction in `backend/app/core/storage.py`.

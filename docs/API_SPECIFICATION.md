@@ -48,3 +48,12 @@ Base URL: `/api/v1`
 
 ### Evidence Registry (`/api/v1/evidence`)
 - `GET /api/v1/evidence`, `POST /api/v1/evidence`, `GET /api/v1/evidence/{evidence_id}`, `PATCH /api/v1/evidence/{evidence_id}`, `DELETE /api/v1/evidence/{evidence_id}`
+- `POST /api/v1/evidence/{evidence_id}/approve`, `POST /api/v1/evidence/{evidence_id}/reject` — Human verification & approval controls.
+
+## Milestone 4 Endpoints
+
+### Current-Data Research Agent (`/api/v1/research-runs`)
+- `GET /api/v1/research-runs/ai-status` — Configured AI provider & Ollama availability.
+- `POST /api/v1/research-runs` — Execute 12-month prioritized current-data research run.
+- `GET /api/v1/research-runs`, `GET /api/v1/research-runs/{run_id}`, `POST /api/v1/research-runs/{run_id}/cancel`
+- `GET /api/v1/research-runs/{run_id}/sources`, `GET /api/v1/research-runs/{run_id}/errors`

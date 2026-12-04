@@ -294,3 +294,64 @@ export interface EvidenceRecord {
   created_at: string;
   updated_at: string;
 }
+
+export interface ResearchRun {
+  id: string;
+  project_id: string | null;
+  status: string;
+  execution_date: string;
+  preferred_period_start: string | null;
+  preferred_period_end: string | null;
+  search_plan_json: {
+    project_title?: string;
+    geographies?: string[];
+    preferred_period_start?: string;
+    preferred_period_end?: string;
+    queries?: string[];
+  } | null;
+  progress_stage: string;
+  progress_percent: number;
+  sources_discovered_count: number;
+  sources_in_window_count: number;
+  sources_outdated_count: number;
+  evidence_extracted_count: number;
+  limitations_json: string[] | null;
+  started_at: string | null;
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ResearchRunSource {
+  id: string;
+  run_id: string;
+  source_id: string | null;
+  title: string;
+  url: string | null;
+  provider_name: string;
+  source_type: string;
+  publication_date: string | null;
+  in_preferred_window: boolean;
+  is_historical_or_outdated: boolean;
+  is_duplicate: boolean;
+  geographic_match: boolean;
+  retrieval_status: string;
+  notes: string | null;
+  created_at: string;
+}
+
+export interface ResearchRunError {
+  id: string;
+  run_id: string;
+  stage: string;
+  provider_name: string | null;
+  target_url: string | null;
+  error_message: string;
+  created_at: string;
+}
+
+export interface AIProviderStatus {
+  configured_provider: string;
+  ollama_available: boolean;
+  fallback_active: boolean;
+}

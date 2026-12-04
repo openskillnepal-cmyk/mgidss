@@ -24,8 +24,16 @@ from app.models.geography import (
     GeographicRelationship,
 )
 from app.models.identity import AuditLog, User, UserSession
+from app.models.research_agent import (
+    AIExecutionLog,
+    AIProviderConfig,
+    ResearchRunError,
+    ResearchRunSource,
+)
 
 __all__ = [
+    "AIExecutionLog",
+    "AIProviderConfig",
     "AuditLog",
     "DataSource",
     "DatasetRecord",
@@ -44,6 +52,8 @@ __all__ = [
     "ResearchProjectGeography",
     "ResearchQuestion",
     "ResearchRun",
+    "ResearchRunError",
+    "ResearchRunSource",
     "ResearchTopic",
     "SystemSetting",
     "User",
