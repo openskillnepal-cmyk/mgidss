@@ -177,3 +177,120 @@ export interface ResearchProjectCreateInput {
   questions?: { question_text: string; topic?: string | null; priority?: number }[];
   topics?: { name: string; description?: string | null }[];
 }
+
+export interface DataSource {
+  id: string;
+  name: string;
+  publisher: string | null;
+  source_type: string;
+  description: string | null;
+  source_url: string | null;
+  document_reference: string | null;
+  geographic_entity_id: string | null;
+  geographic_coverage_text: string | null;
+  publication_date: string | null;
+  data_period_start: string | null;
+  data_period_end: string | null;
+  last_updated_date: string | null;
+  access_date: string | null;
+  collection_date: string | null;
+  license_name: string | null;
+  permission_status: string;
+  usage_restrictions: string | null;
+  permits_analysis: boolean;
+  permits_storage: boolean;
+  permits_quotation: boolean;
+  permits_redistribution: boolean;
+  verification_status: string;
+  credibility_notes: string | null;
+  project_ids: string[];
+  metadata_warnings: string[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ImportedDocument {
+  id: string;
+  project_id: string | null;
+  source_id: string | null;
+  filename: string;
+  file_type: string;
+  file_size_bytes: number;
+  file_hash: string | null;
+  is_duplicate: boolean;
+  duplicate_of_id: string | null;
+  status: string;
+  extracted_text: string | null;
+  metadata_json: Record<string, unknown> | null;
+  error_message: string | null;
+  processed_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ImportedDataset {
+  id: string;
+  project_id: string | null;
+  source_id: string | null;
+  name: string;
+  description: string | null;
+  file_type: string;
+  file_hash: string;
+  file_size_bytes: number;
+  row_count: number;
+  valid_row_count: number;
+  rejected_row_count: number;
+  skipped_row_count: number;
+  columns_json: { name: string; dtype: string }[] | null;
+  validation_errors_json: { row_index: number; error: string }[] | null;
+  geographic_coverage_text: string | null;
+  temporal_coverage_start: string | null;
+  temporal_coverage_end: string | null;
+  status: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DatasetRecord {
+  id: string;
+  dataset_id: string;
+  row_index: number;
+  raw_data: Record<string, unknown>;
+  normalized_data: Record<string, unknown> | null;
+  row_hash: string;
+  is_valid: boolean;
+  validation_error: string | null;
+  created_at: string;
+}
+
+export interface DatasetPreview {
+  dataset: ImportedDataset;
+  preview_rows: DatasetRecord[];
+}
+
+export interface EvidenceRecord {
+  id: string;
+  project_id: string | null;
+  source_id: string | null;
+  document_id: string | null;
+  dataset_id: string | null;
+  title: string;
+  description: string | null;
+  evidence_type: string;
+  extracted_content: string;
+  supporting_reference: string | null;
+  publication_date: string | null;
+  data_period_start: string | null;
+  data_period_end: string | null;
+  collection_method: string;
+  verification_status: string;
+  review_status: string;
+  confidence_level: string;
+  confidence_justification: string | null;
+  limitations_notes: string | null;
+  content_hash: string | null;
+  is_potential_duplicate: boolean;
+  geographic_entity_ids: string[];
+  created_at: string;
+  updated_at: string;
+}

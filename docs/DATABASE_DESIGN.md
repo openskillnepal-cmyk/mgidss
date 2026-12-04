@@ -21,3 +21,10 @@
 - `research_objectives`: `id`, `project_id` (FK), `title`, `description`, `priority`, `created_at`, `updated_at`.
 - `research_questions`: `id`, `project_id` (FK), `question_text`, `topic`, `priority`, `status`, `created_at`, `updated_at`.
 - `research_topics`: `id`, `project_id` (FK), `name`, `description`, `created_at`.
+
+## Milestone 3 Tables (`0003_m3_data_evidence`)
+- `data_sources`: Provenance, separate dates (`publication_date`, `data_period_start/end`, `last_updated_date`, `access_date`, `collection_date`), usage rights (`permits_analysis`, `permits_storage`, `permits_quotation`, `permits_redistribution`), and verification status.
+- `project_sources`: Many-to-many link between `research_projects` and `data_sources`.
+- `imported_documents` (expanded): `source_id`, `storage_key`, `file_size_bytes`, `file_hash` (SHA-256), `is_duplicate`, `duplicate_of_id`, `extracted_text`, `metadata_json`, `error_message`, `uploaded_by`, `processed_at`.
+- `imported_datasets` & `dataset_records`: Structured dataset metadata, detected columns/dtypes, row counts (`row_count`, `valid_row_count`, `rejected_row_count`, `skipped_row_count`), `validation_errors_json`, and row-level `raw_data`/`normalized_data`/`row_hash`.
+- `evidence_records` (expanded) & `evidence_geographies`: Traceable evidence linked to project, source, document/dataset, and multiple geographic entities, with `content_hash` and non-auto-upgraded `verification_status`.

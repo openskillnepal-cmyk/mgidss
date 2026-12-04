@@ -1,9 +1,14 @@
 import type {
   ActivityItem,
   DashboardSummary,
+  DataSource,
+  DatasetPreview,
+  EvidenceRecord,
   GeographicEntity,
   GeographicEntityCreateInput,
   HealthStatus,
+  ImportedDataset,
+  ImportedDocument,
   LoginResponse,
   ResearchObjective,
   ResearchProjectCreateInput,
@@ -33,7 +38,8 @@ export class ApiError extends Error {
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const method = (init.method || "GET").toUpperCase();
   const headers = new Headers(init.headers);
-  if (!headers.has("Content-Type") && init.body) {
+  const isFormData = typeof FormData !== "undefined" && init.body instanceof FormData;
+  if (!isFormData && !headers.has("Content-Type") && init.body) {
     headers.set("Content-Type", "application/json");
   }
   if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
@@ -72,10 +78,7 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ email, password }),
     }),
-  logout: () =>
-    request<{ message: string }>("/auth/logout", {
-      method: "POST",
-    }),
+  logout: () => request<{ message: string }>("/auth/logout", { method: "POST" }),
   me: () => request<UserProfile>("/auth/me"),
   changePassword: (current_password: string, new_password: string) =>
     request<{ message: string }>("/auth/password-change", {
@@ -172,4 +175,88 @@ export const api = {
 
   getProjectActivity: (projectId: string, limit = 30) =>
     request<ActivityItem[]>(`/projects/${projectId}/activity?limit=${limit}`),
+
+  // Data Sources
+  listSources: (params?: { project_id?: string; source_type?: string; search?: string }) => {
+    const q = new URLSearchParams();
+    if (params?.project_id) q.set("project_id", params.project_id);
+    if (params?.source_type) q.set("source_type", params.source_type);
+    if (params?.search) q.set("search", params.search);
+    const qs = q.toString();
+    return request<DataSource[]>(`/sources${qs ? `?${qs}` : ""}`);
+  },
+  createSource: (input: Record<string, unknown>) =>
+    request<DataSource>("/sources", {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
+  updateSource: (id: string, patch: Record<string, unknown>) =>
+    request<DataSource>(`/sources/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(patch),
+    }),
+  deleteSource: (id: string) =>
+    request<{ message: string }>(`/sources/${id}`, { method: "DELETE" }),
+
+  // Document Imports
+  listImports: (params?: { project_id?: string; status?: string; search?: string }) => {
+    const q = new URLSearchParams();
+    if (params?.project_id) q.set("project_id", params.project_id);
+    if (params?.status) q.set("status", params.status);
+    if (params?.search) q.set("search", params.search);
+    const qs = q.toString();
+    return request<ImportedDocument[]>(`/imports${qs ? `?${qs}` : ""}`);
+  },
+  uploadDocument: (formData: FormData) =>
+    request<ImportedDocument>("/imports/upload", {
+      method: "POST",
+      body: formData,
+    }),
+  retryImport: (id: string) =>
+    request<ImportedDocument>(`/imports/${id}/retry`, { method: "POST" }),
+  importDownloadUrl: (id: string) => `${API_BASE}/imports/${id}/download`,
+
+  // Datasets
+  listDatasets: (params?: { project_id?: string; search?: string }) => {
+    const q = new URLSearchParams();
+    if (params?.project_id) q.set("project_id", params.project_id);
+    if (params?.search) q.set("search", params.search);
+    const qs = q.toString();
+    return request<ImportedDataset[]>(`/datasets${qs ? `?${qs}` : ""}`);
+  },
+  uploadDataset: (formData: FormData) =>
+    request<ImportedDataset>("/datasets/upload", {
+      method: "POST",
+      body: formData,
+    }),
+  previewDataset: (id: string, limit = 25) =>
+    request<DatasetPreview>(`/datasets/${id}/preview?limit=${limit}`),
+
+  // Evidence Registry
+  listEvidence: (params?: {
+    project_id?: string;
+    evidence_type?: string;
+    verification_status?: string;
+    search?: string;
+  }) => {
+    const q = new URLSearchParams();
+    if (params?.project_id) q.set("project_id", params.project_id);
+    if (params?.evidence_type) q.set("evidence_type", params.evidence_type);
+    if (params?.verification_status) q.set("verification_status", params.verification_status);
+    if (params?.search) q.set("search", params.search);
+    const qs = q.toString();
+    return request<EvidenceRecord[]>(`/evidence${qs ? `?${qs}` : ""}`);
+  },
+  createEvidence: (input: Record<string, unknown>) =>
+    request<EvidenceRecord>("/evidence", {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
+  updateEvidence: (id: string, patch: Record<string, unknown>) =>
+    request<EvidenceRecord>(`/evidence/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(patch),
+    }),
+  deleteEvidence: (id: string) =>
+    request<{ message: string }>(`/evidence/${id}`, { method: "DELETE" }),
 };

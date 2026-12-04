@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0] - 2026-12-04 (Milestone 3: Data Management and Evidence Foundation)
+- Added Alembic migration `0003_m3_data_evidence` (`data_sources`, `project_sources`, expanded `imported_documents`, `imported_datasets`, `dataset_records`, expanded `evidence_records`, `evidence_geographies`).
+- Implemented `StorageBackend` / `LocalStorageBackend` abstraction in `backend/app/core/storage.py`.
+- Implemented `/api/v1/sources`, `/api/v1/imports`, `/api/v1/datasets`, and `/api/v1/evidence` with PDF/DOCX/TXT/CSV/XLSX/JSON extraction, SHA-256 duplicate detection, dataset row validation/preview, and authenticated file downloads.
+- Implemented `/sources` Data Management & Evidence Registry UI and wired Project Workspace Sources and Data tabs to live backend APIs.
+- Expanded backend `pytest` suite (12/12 passing) and frontend `vitest` suite (4/4 passing).
+
 ## [0.2.0] - 2026-12-04 (Milestone 2: Research Project Management)
 - Added Alembic migration `0002_m2_projects_geography` with `geographic_entities`, `geographic_boundaries` (PostGIS `geometry(Geometry, 4326)` + GIST index), `geographic_relationships`, expanded `research_projects`, `research_project_geographies`, `research_objectives`, `research_questions`, and `research_topics`.
 - Implemented `/api/v1/geographies` and `/api/v1/projects` REST endpoints with CSRF and session authentication.

@@ -8,8 +8,12 @@ import { api } from "@/lib/api";
 import { computeTwelveMonthWindow } from "@/features/projects/dateUtils";
 import type {
   ActivityItem,
+  DataSource,
+  EvidenceRecord,
   GeographicEntity,
   GeographyEntityType,
+  ImportedDataset,
+  ImportedDocument,
   ProjectStatus,
   ResearchProjectDetail,
 } from "@/types/api";
@@ -18,6 +22,10 @@ interface ProjectWorkspaceProps {
   project: ResearchProjectDetail;
   allGeographies: GeographicEntity[];
   activity: ActivityItem[];
+  sources?: DataSource[];
+  documents?: ImportedDocument[];
+  datasets?: ImportedDataset[];
+  evidence?: EvidenceRecord[];
   onRefresh: () => Promise<void>;
 }
 
@@ -51,6 +59,10 @@ export function ProjectWorkspace({
   project,
   allGeographies,
   activity,
+  sources = [],
+  documents = [],
+  datasets = [],
+  evidence = [],
   onRefresh,
 }: ProjectWorkspaceProps) {
   const router = useRouter();
@@ -625,14 +637,86 @@ export function ProjectWorkspace({
       )}
 
       {activeTab === "Sources" && (
-        <div className="rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-600">
-          Source Registry and source permission tracking will be enabled in <strong>Milestone 3: Data Management</strong>.
+        <div className="space-y-4 rounded-lg border border-slate-200 bg-white p-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-semibold text-slate-900">
+              Linked Data Sources ({sources.length})
+            </h2>
+            <Link href="/sources" className="text-xs font-medium text-blue-800 hover:underline">
+              Open Data Management &rarr;
+            </Link>
+          </div>
+          {sources.length === 0 ? (
+            <p className="text-sm text-slate-500">No data sources linked to this project yet.</p>
+          ) : (
+            <ul className="divide-y divide-slate-200">
+              {sources.map((s) => (
+                <li key={s.id} className="py-2.5 text-sm">
+                  <div className="font-medium text-slate-900">{s.name}</div>
+                  <div className="text-xs text-slate-500">
+                    {s.source_type} &bull; {s.permission_status} &bull; {s.verification_status}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
 
       {activeTab === "Data" && (
-        <div className="rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-600">
-          Imported Documents ({project.imported_documents_count}) and Evidence Records ({project.evidence_records_count}) will be managed here starting in <strong>Milestone 3: Data Management</strong>.
+        <div className="space-y-4 rounded-lg border border-slate-200 bg-white p-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-semibold text-slate-900">
+              Project Documents ({documents.length}), Datasets ({datasets.length}) &amp; Evidence ({evidence.length})
+            </h2>
+            <Link href="/sources" className="text-xs font-medium text-blue-800 hover:underline">
+              Upload / Record Data &rarr;
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 text-sm">
+            <div>
+              <h3 className="mb-2 text-xs font-semibold uppercase text-slate-500">Documents</h3>
+              {documents.length === 0 ? (
+                <p className="text-xs text-slate-400">None uploaded.</p>
+              ) : (
+                <ul className="space-y-1">
+                  {documents.map((d) => (
+                    <li key={d.id} className="truncate text-xs text-slate-700">
+                      {d.filename} ({d.status})
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div>
+              <h3 className="mb-2 text-xs font-semibold uppercase text-slate-500">Datasets</h3>
+              {datasets.length === 0 ? (
+                <p className="text-xs text-slate-400">None imported.</p>
+              ) : (
+                <ul className="space-y-1">
+                  {datasets.map((ds) => (
+                    <li key={ds.id} className="truncate text-xs text-slate-700">
+                      {ds.name} ({ds.valid_row_count}/{ds.row_count} valid)
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div>
+              <h3 className="mb-2 text-xs font-semibold uppercase text-slate-500">Evidence</h3>
+              {evidence.length === 0 ? (
+                <p className="text-xs text-slate-400">None recorded.</p>
+              ) : (
+                <ul className="space-y-1">
+                  {evidence.map((ev) => (
+                    <li key={ev.id} className="truncate text-xs text-slate-700">
+                      {ev.title} ({ev.verification_status})
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
         </div>
       )}
 

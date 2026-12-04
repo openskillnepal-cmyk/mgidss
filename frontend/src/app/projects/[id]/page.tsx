@@ -7,7 +7,11 @@ import { ProjectWorkspace } from "@/features/projects/ProjectWorkspace";
 import { api, ApiError } from "@/lib/api";
 import type {
   ActivityItem,
+  DataSource,
+  EvidenceRecord,
   GeographicEntity,
+  ImportedDataset,
+  ImportedDocument,
   ResearchProjectDetail,
   UserProfile,
 } from "@/types/api";
@@ -21,6 +25,10 @@ export default function ProjectDetailPage() {
   const [project, setProject] = useState<ResearchProjectDetail | null>(null);
   const [geographies, setGeographies] = useState<GeographicEntity[]>([]);
   const [activity, setActivity] = useState<ActivityItem[]>([]);
+  const [sources, setSources] = useState<DataSource[]>([]);
+  const [documents, setDocuments] = useState<ImportedDocument[]>([]);
+  const [datasets, setDatasets] = useState<ImportedDataset[]>([]);
+  const [evidence, setEvidence] = useState<EvidenceRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -28,16 +36,24 @@ export default function ProjectDetailPage() {
     if (!projectId) return;
     setError(null);
     try {
-      const [meRes, projRes, geoRes, actRes] = await Promise.all([
+      const [meRes, projRes, geoRes, actRes, srcRes, docRes, dsRes, evRes] = await Promise.all([
         api.me(),
         api.getProject(projectId),
         api.listGeographies(),
         api.getProjectActivity(projectId),
+        api.listSources({ project_id: projectId }),
+        api.listImports({ project_id: projectId }),
+        api.listDatasets({ project_id: projectId }),
+        api.listEvidence({ project_id: projectId }),
       ]);
       setUser(meRes);
       setProject(projRes);
       setGeographies(geoRes);
       setActivity(actRes);
+      setSources(srcRes);
+      setDocuments(docRes);
+      setDatasets(dsRes);
+      setEvidence(evRes);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         router.replace("/login");
@@ -77,6 +93,10 @@ export default function ProjectDetailPage() {
         project={project}
         allGeographies={geographies}
         activity={activity}
+        sources={sources}
+        documents={documents}
+        datasets={datasets}
+        evidence={evidence}
         onRefresh={loadWorkspace}
       />
     </AppShell>

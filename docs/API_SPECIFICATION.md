@@ -30,3 +30,21 @@ Base URL: `/api/v1`
 - `POST/PATCH/DELETE /api/v1/projects/{project_id}/questions`
 - `POST/DELETE /api/v1/projects/{project_id}/topics`
 - `GET /api/v1/projects/{project_id}/activity` — Project-scoped audit activity history.
+
+## Milestone 3 Endpoints
+
+### Data Sources (`/api/v1/sources`)
+- `GET /api/v1/sources`, `POST /api/v1/sources`, `GET /api/v1/sources/{source_id}`, `PATCH /api/v1/sources/{source_id}`, `DELETE /api/v1/sources/{source_id}`
+- `POST /api/v1/sources/{source_id}/projects/{project_id}` — Link source to project.
+
+### Document Imports (`/api/v1/imports`)
+- `GET /api/v1/imports`, `POST /api/v1/imports/upload` (multipart PDF/DOCX/TXT/CSV/XLSX/JSON), `GET /api/v1/imports/{import_id}`
+- `POST /api/v1/imports/{import_id}/retry` — Retry failed extraction.
+- `GET /api/v1/imports/{import_id}/download` — Authenticated original file download.
+
+### Datasets (`/api/v1/datasets`)
+- `GET /api/v1/datasets`, `POST /api/v1/datasets/upload` (CSV/XLSX/JSON with column detection & row validation)
+- `GET /api/v1/datasets/{dataset_id}/preview` — Preview imported & rejected rows.
+
+### Evidence Registry (`/api/v1/evidence`)
+- `GET /api/v1/evidence`, `POST /api/v1/evidence`, `GET /api/v1/evidence/{evidence_id}`, `PATCH /api/v1/evidence/{evidence_id}`, `DELETE /api/v1/evidence/{evidence_id}`

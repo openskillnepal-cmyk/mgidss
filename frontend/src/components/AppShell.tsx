@@ -25,7 +25,7 @@ interface AppShellProps {
 const NAV_ITEMS = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard, active: true },
   { href: "/projects", label: "Research Projects", icon: FolderKanban, active: true },
-  { href: "/sources", label: "Data Sources", icon: Database, milestone: "M3" },
+  { href: "/sources", label: "Data Sources & Evidence", icon: Database, active: true },
   { href: "/research", label: "AI Research", icon: Bot, milestone: "M4" },
   { href: "/publications", label: "Publications", icon: BookOpen, milestone: "M6" },
   { href: "/sales", label: "Sales and Orders", icon: ShoppingBag, milestone: "M7" },

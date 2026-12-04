@@ -142,7 +142,7 @@ class ResearchTopic(Base):
 
 
 class ImportedDocument(Base):
-    """Baseline imported document table (expanded in Milestone 3)."""
+    """Uploaded research document with storage key, hash, and extracted text."""
 
     __tablename__ = "imported_documents"
 
@@ -150,14 +150,34 @@ class ImportedDocument(Base):
     project_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid(as_uuid=True), ForeignKey("research_projects.id", ondelete="CASCADE"), nullable=True, index=True
     )
+    source_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("data_sources.id", ondelete="SET NULL"), nullable=True, index=True
+    )
     filename: Mapped[str] = mapped_column(String(300), nullable=False)
     file_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    storage_key: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    file_size_bytes: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    file_hash: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    is_duplicate: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    duplicate_of_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("imported_documents.id", ondelete="SET NULL"), nullable=True
+    )
     status: Mapped[str] = mapped_column(String(50), nullable=False, default="Uploaded", index=True)
+    extracted_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    metadata_json: Mapped[dict | None] = mapped_column(JSONVariant, nullable=True)
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    uploaded_by: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    processed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow, onupdate=utcnow
+    )
 
 
 class EvidenceRecord(Base):
-    """Baseline evidence record table (expanded in Milestone 3 & 4)."""
+    """Traceable evidence item linked to source, document/dataset, project, and geographies."""
 
     __tablename__ = "evidence_records"
 
@@ -165,9 +185,37 @@ class EvidenceRecord(Base):
     project_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid(as_uuid=True), ForeignKey("research_projects.id", ondelete="CASCADE"), nullable=True, index=True
     )
-    evidence_type: Mapped[str] = mapped_column(String(64), nullable=False, default="Verified fact")
+    source_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("data_sources.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    document_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("imported_documents.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    dataset_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("imported_datasets.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    title: Mapped[str] = mapped_column(String(300), nullable=False, default="Untitled Evidence")
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    evidence_type: Mapped[str] = mapped_column(String(64), nullable=False, default="Verified fact", index=True)
+    extracted_content: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    supporting_reference: Mapped[str | None] = mapped_column(Text, nullable=True)
+    publication_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    data_period_start: Mapped[date | None] = mapped_column(Date, nullable=True)
+    data_period_end: Mapped[date | None] = mapped_column(Date, nullable=True)
+    collection_method: Mapped[str] = mapped_column(String(80), nullable=False, default="Manual Entry")
+    verification_status: Mapped[str] = mapped_column(String(50), nullable=False, default="Unverified", index=True)
     review_status: Mapped[str] = mapped_column(String(50), nullable=False, default="Pending", index=True)
+    confidence_level: Mapped[str] = mapped_column(String(50), nullable=False, default="Moderate")
+    confidence_justification: Mapped[str | None] = mapped_column(Text, nullable=True)
+    limitations_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    content_hash: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    created_by: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow, onupdate=utcnow
+    )
 
 
 class ResearchRun(Base):
