@@ -60,8 +60,14 @@ export function DashboardView({
             Refresh Data
           </button>
           <Link
-            href="/settings"
+            href="/projects"
             className="inline-flex items-center rounded-md bg-blue-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-blue-800"
+          >
+            Research Projects
+          </Link>
+          <Link
+            href="/settings"
+            className="inline-flex items-center rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
             System Settings
           </Link>

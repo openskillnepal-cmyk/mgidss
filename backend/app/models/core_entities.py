@@ -1,16 +1,31 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime, timezone
 from decimal import Decimal
 
-from sqlalchemy import DateTime, ForeignKey, Numeric, String, Text, Uuid
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import (
+    Boolean,
+    Date,
+    DateTime,
+    ForeignKey,
+    Integer,
+    Numeric,
+    String,
+    Text,
+    UniqueConstraint,
+    Uuid,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
 from app.models.identity import JSONVariant, utcnow
 
 
+def today_utc_date() -> date:
+    return datetime.now(timezone.utc).date()
+
+
 class ResearchProject(Base):
-    """Baseline research project table (expanded in Milestone 2)."""
+    """Research project with scope, 12-month evidence period, and status lifecycle."""
 
     __tablename__ = "research_projects"
 
@@ -18,6 +33,14 @@ class ResearchProject(Base):
     title: Mapped[str] = mapped_column(String(300), nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     status: Mapped[str] = mapped_column(String(50), nullable=False, default="Draft", index=True)
+    research_date: Mapped[date] = mapped_column(Date, nullable=False, default=today_utc_date, index=True)
+    evidence_period_start: Mapped[date] = mapped_column(Date, nullable=False, default=today_utc_date)
+    evidence_period_end: Mapped[date] = mapped_column(Date, nullable=False, default=today_utc_date)
+    is_custom_evidence_period: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    research_methodology: Mapped[str | None] = mapped_column(Text, nullable=True)
+    target_audience: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    intended_publication_type: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    is_comparative: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     created_by: Mapped[uuid.UUID | None] = mapped_column(
         Uuid(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
     )
@@ -25,6 +48,97 @@ class ResearchProject(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, default=utcnow, onupdate=utcnow
     )
+
+    geographies: Mapped[list["ResearchProjectGeography"]] = relationship(
+        back_populates="project", cascade="all, delete-orphan"
+    )
+    objectives: Mapped[list["ResearchObjective"]] = relationship(
+        back_populates="project", cascade="all, delete-orphan"
+    )
+    questions: Mapped[list["ResearchQuestion"]] = relationship(
+        back_populates="project", cascade="all, delete-orphan"
+    )
+    topics: Mapped[list["ResearchTopic"]] = relationship(
+        back_populates="project", cascade="all, delete-orphan"
+    )
+
+
+class ResearchProjectGeography(Base):
+    """Links a research project to one or more geographic entities (primary or comparative)."""
+
+    __tablename__ = "research_project_geographies"
+    __table_args__ = (
+        UniqueConstraint("project_id", "geographic_entity_id", name="uq_project_geography"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    project_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("research_projects.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    geographic_entity_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("geographic_entities.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    role: Mapped[str] = mapped_column(String(32), nullable=False, default="primary")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
+
+    project: Mapped["ResearchProject"] = relationship(back_populates="geographies")
+
+
+class ResearchObjective(Base):
+    """Research objective associated with a project."""
+
+    __tablename__ = "research_objectives"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    project_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("research_projects.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    title: Mapped[str] = mapped_column(String(300), nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    priority: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow, onupdate=utcnow
+    )
+
+    project: Mapped["ResearchProject"] = relationship(back_populates="objectives")
+
+
+class ResearchQuestion(Base):
+    """Research question guiding source discovery and analysis."""
+
+    __tablename__ = "research_questions"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    project_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("research_projects.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    question_text: Mapped[str] = mapped_column(Text, nullable=False)
+    topic: Mapped[str | None] = mapped_column(String(150), nullable=True)
+    priority: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    status: Mapped[str] = mapped_column(String(40), nullable=False, default="Open")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow, onupdate=utcnow
+    )
+
+    project: Mapped["ResearchProject"] = relationship(back_populates="questions")
+
+
+class ResearchTopic(Base):
+    """Research topic / thematic focus area for a project."""
+
+    __tablename__ = "research_topics"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    project_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("research_projects.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
+
+    project: Mapped["ResearchProject"] = relationship(back_populates="topics")
 
 
 class ImportedDocument(Base):

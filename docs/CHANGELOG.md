@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0] - 2026-12-04 (Milestone 2: Research Project Management)
+- Added Alembic migration `0002_m2_projects_geography` with `geographic_entities`, `geographic_boundaries` (PostGIS `geometry(Geometry, 4326)` + GIST index), `geographic_relationships`, expanded `research_projects`, `research_project_geographies`, `research_objectives`, `research_questions`, and `research_topics`.
+- Implemented `/api/v1/geographies` and `/api/v1/projects` REST endpoints with CSRF and session authentication.
+- Implemented dynamic 12-month preceding evidence period calculation (`calculate_default_evidence_period` and `computeTwelveMonthWindow`) without hardcoded years.
+- Implemented Next.js `/projects` (search, status filter, project creation modal with inline geography creation) and `/projects/[id]` 9-tab Research Project Workspace.
+- Expanded backend `pytest` suite (8/8 passing) and frontend `vitest` suite (3/3 passing).
+
 ## [0.1.0] - 2026-12-04 (Milestone 1: Project Foundation)
 - Initialized Git repository and modular monolith directory structure.
 - Added `AGENTS.md`, `README.md`, `.env.example`, `docker-compose.yml`, and Dockerfiles.

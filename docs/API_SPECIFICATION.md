@@ -3,21 +3,30 @@
 Base URL: `/api/v1`
 
 ## Milestone 1 Endpoints
+- `GET /api/v1/health` — API + PostgreSQL connectivity check.
+- `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/me`, `POST /api/v1/auth/password-change`
+- `GET /api/v1/dashboard/summary`, `GET /api/v1/dashboard/activity`
 
-### Health
-- `GET /api/v1/health` — Returns service status and live PostgreSQL/PostGIS connectivity check.
+## Milestone 2 Endpoints
 
-### Authentication (`/api/v1/auth`)
-- `POST /api/v1/auth/login` — Authenticates administrator email/password, enforces login rate limiting, issues HttpOnly session cookie + CSRF token, logs audit event.
-- `POST /api/v1/auth/logout` — Revokes current session in `user_sessions` and clears cookie.
-- `GET /api/v1/auth/me` — Returns current authenticated user profile.
-- `POST /api/v1/auth/password-change` — Changes authenticated administrator password (verifying current password and revoking other sessions).
+### Geography (`/api/v1/geographies`)
+- `GET /api/v1/geographies` — Filter by `entity_type`, `country_code`, `parent_id`, `search`.
+- `POST /api/v1/geographies` — Create hierarchical or custom geographic entity.
+- `GET /api/v1/geographies/{geography_id}` — Get entity details.
+- `PATCH /api/v1/geographies/{geography_id}` — Update entity.
+- `GET /api/v1/geographies/{geography_id}/children` — List child entities.
+- `GET /api/v1/geographies/{geography_id}/boundaries` — List GeoJSON/PostGIS boundaries.
+- `POST /api/v1/geographies/{geography_id}/boundaries` — Attach GeoJSON boundary (populates PostGIS `geom` in PostgreSQL).
+- `POST /api/v1/geographies/relationships` — Create non-tree geographic relationship.
 
-### Dashboard (`/api/v1/dashboard`)
-- `GET /api/v1/dashboard/summary` — Returns real database counts:
-  - `total_projects`, `active_projects`, `completed_projects`, `awaiting_review_projects`
-  - `total_imported_documents`, `total_evidence_records`
-  - `research_tasks_in_progress`, `completed_research_reports`
-  - `published_publications`, `draft_publications`
-  - `total_orders`, `pending_orders`, `recorded_sales`
-- `GET /api/v1/dashboard/activity` — Returns recent `audit_logs` entries with actor, action, resource, and timestamp.
+### Research Projects (`/api/v1/projects`)
+- `GET /api/v1/projects` — List projects with `status`, `search`, `limit`, `offset`.
+- `POST /api/v1/projects` — Create project with dynamic 12-month default evidence period, geographies, objectives, questions, and topics.
+- `GET /api/v1/projects/{project_id}` — Full project detail including linked geographies, objectives, questions, topics, and doc/evidence counts.
+- `PATCH /api/v1/projects/{project_id}` — Update project scope, status, or evidence period.
+- `DELETE /api/v1/projects/{project_id}` — Delete project and record audit event.
+- `POST /api/v1/projects/{project_id}/geographies`, `DELETE /api/v1/projects/{project_id}/geographies/{geography_entity_id}`
+- `POST/PATCH/DELETE /api/v1/projects/{project_id}/objectives`
+- `POST/PATCH/DELETE /api/v1/projects/{project_id}/questions`
+- `POST/DELETE /api/v1/projects/{project_id}/topics`
+- `GET /api/v1/projects/{project_id}/activity` — Project-scoped audit activity history.

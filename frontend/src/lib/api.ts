@@ -1,8 +1,16 @@
 import type {
   ActivityItem,
   DashboardSummary,
+  GeographicEntity,
+  GeographicEntityCreateInput,
   HealthStatus,
   LoginResponse,
+  ResearchObjective,
+  ResearchProjectCreateInput,
+  ResearchProjectDetail,
+  ResearchProjectSummary,
+  ResearchQuestion,
+  ResearchTopic,
   UserProfile,
 } from "@/types/api";
 
@@ -77,4 +85,91 @@ export const api = {
   dashboardSummary: () => request<DashboardSummary>("/dashboard/summary"),
   dashboardActivity: (limit = 15) =>
     request<ActivityItem[]>(`/dashboard/activity?limit=${limit}`),
+
+  // Geographies
+  listGeographies: (params?: { entity_type?: string; country_code?: string; search?: string }) => {
+    const q = new URLSearchParams();
+    if (params?.entity_type) q.set("entity_type", params.entity_type);
+    if (params?.country_code) q.set("country_code", params.country_code);
+    if (params?.search) q.set("search", params.search);
+    const qs = q.toString();
+    return request<GeographicEntity[]>(`/geographies${qs ? `?${qs}` : ""}`);
+  },
+  createGeography: (input: GeographicEntityCreateInput) =>
+    request<GeographicEntity>("/geographies", {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
+
+  // Research Projects
+  listProjects: (params?: { status?: string; search?: string }) => {
+    const q = new URLSearchParams();
+    if (params?.status) q.set("status", params.status);
+    if (params?.search) q.set("search", params.search);
+    const qs = q.toString();
+    return request<ResearchProjectSummary[]>(`/projects${qs ? `?${qs}` : ""}`);
+  },
+  createProject: (input: ResearchProjectCreateInput) =>
+    request<ResearchProjectDetail>("/projects", {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
+  getProject: (id: string) => request<ResearchProjectDetail>(`/projects/${id}`),
+  updateProject: (id: string, patch: Record<string, unknown>) =>
+    request<ResearchProjectDetail>(`/projects/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(patch),
+    }),
+  deleteProject: (id: string) =>
+    request<{ message: string }>(`/projects/${id}`, { method: "DELETE" }),
+
+  addProjectGeography: (
+    projectId: string,
+    geographic_entity_id: string,
+    role: "primary" | "comparison" | "secondary"
+  ) =>
+    request<ResearchProjectDetail>(`/projects/${projectId}/geographies`, {
+      method: "POST",
+      body: JSON.stringify({ geographic_entity_id, role }),
+    }),
+  removeProjectGeography: (projectId: string, geographicEntityId: string) =>
+    request<ResearchProjectDetail>(`/projects/${projectId}/geographies/${geographicEntityId}`, {
+      method: "DELETE",
+    }),
+
+  addObjective: (projectId: string, input: { title: string; description?: string; priority?: number }) =>
+    request<ResearchObjective>(`/projects/${projectId}/objectives`, {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
+  deleteObjective: (projectId: string, objectiveId: string) =>
+    request<{ message: string }>(`/projects/${projectId}/objectives/${objectiveId}`, {
+      method: "DELETE",
+    }),
+
+  addQuestion: (
+    projectId: string,
+    input: { question_text: string; topic?: string; priority?: number }
+  ) =>
+    request<ResearchQuestion>(`/projects/${projectId}/questions`, {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
+  deleteQuestion: (projectId: string, questionId: string) =>
+    request<{ message: string }>(`/projects/${projectId}/questions/${questionId}`, {
+      method: "DELETE",
+    }),
+
+  addTopic: (projectId: string, input: { name: string; description?: string }) =>
+    request<ResearchTopic>(`/projects/${projectId}/topics`, {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
+  deleteTopic: (projectId: string, topicId: string) =>
+    request<{ message: string }>(`/projects/${projectId}/topics/${topicId}`, {
+      method: "DELETE",
+    }),
+
+  getProjectActivity: (projectId: string, limit = 30) =>
+    request<ActivityItem[]>(`/projects/${projectId}/activity?limit=${limit}`),
 };
