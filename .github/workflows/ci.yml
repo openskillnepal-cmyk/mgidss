@@ -1,0 +1,94 @@
+name: MGIDSS CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend (PostGIS + Alembic + Pytest)
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: mgidss
+          POSTGRES_PASSWORD: mgidss_ci_password
+          POSTGRES_DB: mgidss
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U mgidss -d mgidss"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend dependencies
+        run: |
+          cd backend
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Alembic migrations and seed admin
+        env:
+          DATABASE_URL: postgresql+psycopg://mgidss:mgidss_ci_password@localhost:5432/mgidss
+          ADMIN_EMAIL: admin@mgidss.org
+          ADMIN_FULL_NAME: MGIDSS Administrator
+          ADMIN_PASSWORD: CI_Strong_Password_123!
+          SECRET_KEY: ci-test-secret-key-not-for-production
+        run: |
+          cd backend
+          alembic upgrade head
+          python -m app.core.seed
+
+      - name: Run pytest
+        env:
+          DATABASE_URL: postgresql+psycopg://mgidss:mgidss_ci_password@localhost:5432/mgidss
+          SECRET_KEY: ci-test-secret-key-not-for-production
+        run: |
+          cd backend
+          pytest -v
+
+  frontend:
+    name: Frontend (Vitest + Next.js Build)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: |
+          cd frontend
+          npm ci
+
+      - name: Run Vitest unit tests
+        run: |
+          cd frontend
+          npm test
+
+      - name: Run Next.js production build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+        run: |
+          cd frontend
+          npm run build
